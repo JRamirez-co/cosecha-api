@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="marketplace.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1819"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="movimientos" custom_title="0" dock_id="1" table="4,11:mainmovimientos"/><dock_state state="000000ff00000000fd0000000100000002000003920000037efc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000000003920000012100ffffff000002a20000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="detalle_pedido" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="23"/><column index="2" value="73"/><column index="3" value="89"/><column index="4" value="65"/><column index="5" value="54"/><column index="6" value="63"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="movimientos" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="23"/><column index="2" value="89"/><column index="3" value="62"/><column index="4" value="65"/><column index="5" value="187"/><column index="6" value="156"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="pedidos" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="23"/><column index="2" value="73"/><column index="3" value="195"/><column index="4" value="54"/><column index="5" value="156"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">DROP TABLE IF EXISTS movimientos;
+DROP TABLE IF EXISTS detalle_pedido;
+DROP TABLE IF EXISTS pedidos;
+DROP TABLE IF EXISTS productos;
+DROP TABLE IF EXISTS usuarios;
+
+CREATE TABLE usuarios(
+id		INTEGER PRIMARY KEY AUTOINCREMENT,
+nombre 	TEXT NOT NULL,
+email 	TEXT NOT NULL UNIQUE,
+password TEXT NOT NULL,
+rol TEXT NOT NULL CHECK(rol IN('admin', 'campesino', 'cliente')),
+telefono TEXT,
+municipio TEXT
+);
+
+CREATE TABLE productos(
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+campesino_id INTEGER NOT NULL REFERENCES usuarios(id),
+nombre TEXT NOT NULL,
+categoria TEXT NOT NULL,
+unidad TEXT NOT NULL,
+precio INTEGER NOT NULL CHECK (precio&gt;0),
+stock INTEGER NOT NULL DEFAULT 0 CHECK (stock&gt;=0)
+);
+
+CREATE TABLE pedidos(
+id 			INTEGER PRIMARY KEY AUTOINCREMENT,
+cliente_id  INTEGER NOT NULL REFERENCES usuarios(id),
+direccion 	TEXT  NOT NULL,
+total 		INTEGER NOT NULL,
+fecha 	    TEXT NOT NULL
+);
+
+CREATE TABLE detalle_pedido(
+id 			INTEGER PRIMARY KEY AUTOINCREMENT,
+pedido_id 	INTEGER NOT NULL REFERENCES pedidos(id),
+producto_id INTEGER NOT NULL REFERENCES productos(id),
+cantidad 	INTEGER NOT NULL CHECK (cantidad&gt;0),
+precio 		INTEGER NOT NULL,
+subtotal 	INTEGER NOT NULL
+);
+
+CREATE TABLE movimientos(
+id 			INTEGER PRIMARY KEY AUTOINCREMENT,
+producto_id INTEGER NOT NULL REFERENCES productos(id),
+tipo  		TEXT NOT NULL CHECK(tipo IN('entrada' ,'salida')),
+cantidad	INTEGER NOT NULL CHECK (cantidad&gt;0),
+motivo		TEXT,
+fecha		TEXT
+);
+
+
+INSERT INTO usuarios (nombre, email, password, rol, telefono, municipio) 
+VALUES
+  ('Administrador',   'admin@cosecha.co', 'admin123',   'admin',     
+'3000000000', NULL),
+  ('Rosa Moreno',     'rosa@cosecha.co',  'campo123',   'campesino', 
+'3125550101', 'Ventaquemada'),
+  ('Jairo Castañeda', 'jairo@cosecha.co', 'campo123',   'campesino', 
+'3165550103', 'Fusagasugá'),
+  ('Ana Lucía Peña',  'ana@cosecha.co',   'campo123',   'campesino', 
+'3145550102', 'Pitalito'),
+  ('Laura Gómez',     'laura@correo.co',  'cliente123', 'cliente',   
+'3105550142', NULL),
+  ('Carlos Ruiz',     'carlos@correo.co', 'cliente123', 'cliente',   
+'3205550187', NULL),
+  ('Martha Díaz',     'martha@correo.co', 'cliente123', 'cliente',   
+'3155550109', NULL),
+  ('Pedro Salinas',   'pedro@correo.co',  'cliente123', 'cliente',   NULL,     
+NULL);
+INSERT INTO productos (campesino_id, nombre, categoria, unidad, precio, 
+stock) VALUES
+  (2, 'Papa pastusa',          'Tubérculos',       'bulto',  95000,  38),
+  (2, 'Papa criolla',          'Tubérculos',       'bulto',  110000, 4),
+  (2, 'Arveja verde',          'Hortalizas',       'kg',     5200,   22),
+  (2, 'Huevos campesinos',     'Lácteos y huevos', 'cubeta', 16000,  0),
+  (4, 'Café pergamino',        'Café',             'kg',     14500,  120),
+  (4, 'Aguacate Hass',         'Frutas',           'kg',     6800,   85),
+  (4, 'Mora de castilla',      'Frutas',           'kg',     4500,   15),
+  (3, 'Jornal de recolección', 'Servicios',        'jornal', 70000,  6),
+  (3, 'Transporte en camión',  'Servicios',        'viaje',  180000, 4),
+  (3, 'Arado con bueyes',      'Servicios',        'hora',   60000,  10);
+INSERT INTO pedidos (cliente_id, direccion, total, fecha) VALUES
+  (5, 'Cra. 7 # 45-20, Tunja',    242000, '2026-11-20 09:15:00'),
+  (6, 'Calle 19 # 9-33, Tunja',   92900,  '2026-11-22 16:40:00'),
+  (5, 'Cra. 7 # 45-20, Tunja',    210000, '2026-11-28 08:05:00'),
+  (7, 'Vereda El Carmen, Samacá', 389000, '2026-11-30 11:30:00'),
+  (6, 'Calle 19 # 9-33, Tunja',   180000, '2026-12-01 14:10:00');
+INSERT INTO detalle_pedido (pedido_id, producto_id, cantidad, precio, 
+subtotal) VALUES
+  (1, 1, 2,  95000,  190000),
+  (1, 3, 10, 5200,   52000),
+  (2, 5, 5,  14500,  72500),
+  (2, 6, 3,  6800,   20400),
+  (3, 8, 3,  70000,  210000),
+  (4, 1, 4,  95000,  380000),
+  (4, 7, 2,  4500,   9000),
+  (5, 9, 1,  180000, 180000);
+INSERT INTO movimientos (producto_id, tipo, cantidad, motivo, fecha) VALUES
+  (1,  'entrada', 44,  'Stock inicial',           '2026-11-15 07:00:00'),
+  (2,  'entrada', 4,   'Stock inicial',           '2026-11-15 07:00:00'),
+  (3,  'entrada', 32,  'Stock inicial',           '2026-11-15 07:00:00'),
+  (4,  'entrada', 12,  'Stock inicial',           '2026-11-15 07:00:00'),
+  (5,  'entrada', 125, 'Stock inicial',           '2026-11-16 07:00:00'),
+  (6,  'entrada', 88,  'Stock inicial',           '2026-11-16 07:00:00'),
+  (7,  'entrada', 17,  'Stock inicial',           '2026-11-16 07:00:00'),
+  (8,  'entrada', 9,   'Stock inicial',           '2026-11-17 07:00:00'),
+  (9,  'entrada', 5,   'Stock inicial',           '2026-11-17 07:00:00'),
+  (10, 'entrada', 10,  'Stock inicial',           '2026-11-17 07:00:00'),
+  (1,  'salida',  2,   'Pedido #1',               '2026-11-20 09:15:00'),
+  (3,  'salida',  10,  'Pedido #1',               '2026-11-20 09:15:00'),
+  (5,  'salida',  5,   'Pedido #2',               '2026-11-22 16:40:00'),
+  (6,  'salida',  3,   'Pedido #2',               '2026-11-22 16:40:00'),
+  (4,  'salida',  12,  'Ajuste: cubetas dañadas', '2026-11-25 10:00:00'),
+  (8,  'salida',  3,   'Pedido #3',               '2026-11-28 08:05:00'),
+  (1,  'salida',  4,   'Pedido #4',               '2026-11-30 11:30:00'),
+  (7,  'salida',  2,   'Pedido #4',               '2026-11-30 11:30:00'),
+  (9,  'salida',  1,   'Pedido #5',               '2026-12-01 14:10:00');00</sql><sql name="SQL 2*">-- 1. Un correo que ya existe
+INSERT INTO usuarios(nombre, email, password, rol)
+VALUES ('Otra Rosa', 'rosa@cosecha.co', '123', 'cliente');
+-- 2. Un rol que no existe
+INSERT INTO usuarios(nombre,email, password, rol)
+VALUES ('Juan', 'juan@cosecha.co', '123', 'vendedor');
+-- 3. Un producto de un campesino que no existe
+INSERT INTO productos(campesino_id, nombre, categoria, unidad, precio)
+VALUES (99, 'Yuca', 'Tubérculos', 'kg', 3000);
+--- 4. Un producto con precio cero
+INSERT INTO productos(campesino_id, nombre, categoria, unidad, precio)
+VALUES ( 2,'Yuca', 'Tubérculos', 'kg', 0);
+-- 5. Un pedido sin fecha
+INSERT INTO pedidos(cliente_id, direccion, total)
+VALUES ( 5, 'Cra 7 #45-20, Tunja', 50000);</sql><sql name="SQL 3*">-- CONSULTAS --
+SELECT nombre, email, rol
+FROM usuarios
+WHERE rol &lt;&gt; 'campesino';
+-- ¿Qué frutas se ofrecen en el sitio?--
+SELECT nombre categoria
+FROM productos
+WHERE categoria = 'Frutas'
+-- Qué productos -están agotados-
+SELECT nombre, categoria, stock
+FROM productos
+WHERE stock = 0;
+--¿Qué productos cuestan menos de 10000?'
+SELECT nombre, categoria, precio
+FROM productos
+WHERE precio &lt; 10000 AND categoria='Hortalizas'
+--¿Qué pedidos se hicieron desde el 28 de noviembre?
+SELECT *
+FROM pedidos
+WHERE fecha &gt;= '2026-11-28'
+--IN, BETWEEN --
+SELECT nombre, precio, categoria
+FROM productos
+WHERE categoria IN('Frutas','Café','Servicios')
+--
+SELECT nom, precio, categoria, precio
+FROM productos
+WHERE precio BETWEEN 50000 AND 100000
+--like--
+SELECT nombre, precio, categoria, precio
+FROM productos
+WHERE nombre LIKE 'Papa%' -- %papa selecciona lo que termina con papa / papa% lo que empieza con papa / %de% lo que tenga en su mitad la palabra de--
+--NULL--
+SELECT *
+FROM usuarios
+WHERE telefono IS NULL --NULL selecciona lo que esté null, telefono, municipio entre otros--
+--- ordenar por precio---
+SELECT *
+FROM productos 
+WHERE categoria &lt;&gt;'Servicios' --WHERE Opcional  si quiero filtrar--
+ORDER BY precio DESC --ORDER BY opcional siquiero ordenar--
+LIMIT 5; --Selecciona los 5 más costosos, LIMIT es una condición-- --LIMIT opcional si quiero registrar el numero de datos que me vaya a devolver
+SELECT *
+FROM pedidos
+ORDER BY total DESC
+LIMIT 1
+
+SELECT nombre, precio, stock, precio * stock AS valor_inventario -- * toma el precio por el stock y con AS nombramos a la columna, es un alias--
+FROM productos
+WHERE campesino_id=2 
+
+--CONTAR, SUMAR, 
+SELECT COUNT(*) --COUNT, Contamos cuantos registros existen en la taba productos
+FROM productos;
+SELECT SUM(total) AS Total_ventas -- SUM, sumamos, el ampo que quiero sumar(total)
+FROM pedidos; --sumamos desde la tabla pedidos--
+SELECT AVG(total) AS promedio_ventas --AVG es average/promedio
+FROM pedidos
+SELECT Min(precio), MAX(precio)
+FROM productos
+--Cuánto en total $ ha comprado Laura Gómez--
+SELECT SUM(total)
+FROM pedidos
+WHERE cliente_id=5;
+
+SELECT * FROM pedidos
+SELECT * FROM usuarios
+
+--Unir dos tablas JOIN--
+--Productos con la información del campesino al que pertenecen--
+
+SELECT productos.nombre, productos.categoria, usuarios.nombre
+FROM productos JOIN usuarios ON usuarios.id = productos.campesino_id --Toma la tabla productos y únela con la tabla usuarios, emparejando cada producto con el usuario cuyo id sea igual al campesino_id del producto.--
+WHERE  usuarios.nombre= 'Rosa Moreno';
+
+SELECT usuarios.nombre, usuarios.rol, pedidos.total, pedidos.fecha
+FROM pedidos JOIN usuarios ON usuarios.id = pedidos.cliente_id
+WHERE usuarios.nombre= 'Laura Gómez';
+-- Las frutas con el nombre del campesino que las vence y su municipio--
+SELECT * FROM productos;
+SELECT usuarios.nombre, usuarios.municipio, productos.categoria, productos.nombre
+FROM usuarios JOIN productos ON usuarios.id = productos.campesino_id
+WHERE productos.categoria = 'Frutas';
+--Los productos de los campesinos que están en Ventaquemada--
+SELECT usuarios.nombre, usuarios.municipio, productos.nombre, productos.categoria, productos.unidad, productos.precio, productos.stock
+FROM usuarios JOIN productos ON usuarios.id = productos.campesino_id
+WHERE usuarios.municipio = 'Ventaquemada';
+
+
+-- 
+
+-- != Funciona igual a &lt;&gt; que es diferente a, es este caso diferente a campesino-
+
+
+</sql><current_tab id="2"/></tab_sql></sqlb_project>

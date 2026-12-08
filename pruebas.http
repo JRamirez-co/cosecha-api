@@ -1,0 +1,62 @@
+### Ver un producto
+GET http://127.0.0.1:5000/api/productos/1
+
+### Crear un producto
+POST http://127.0.0.1:5000/api/productos
+Content-Type: application/json
+
+{
+  "campesino_id": 2,
+  "nombre": "Cebolla cabezona",
+  "categoria": "Hortalizas",
+  "unidad": "kg",
+  "precio": 3000
+}
+
+### Ver el producto nuevo
+GET http://127.0.0.1:5000/api/productos/12
+
+### Error: campesino que no existe
+POST http://127.0.0.1:5000/api/productos
+Content-Type: application/json
+
+{"campesino_id": 99, "nombre": "Yuca", "categoria": "Tubérculos", "unidad": "kg", "precio": 3000}
+
+### Error: precio en cero
+POST http://127.0.0.1:5000/api/productos
+Content-Type: application/json
+
+{"campesino_id": 2, "nombre": "Yuca", "categoria": "Tubérculos", "unidad": "kg", "precio": 0}
+
+### Error: faltan datos
+POST http://127.0.0.1:5000/api/productos
+Content-Type: application/json
+
+{"campesino_id": 2, "nombre": "Yuca"}
+
+### Modificar la cebolla
+PUT http://127.0.0.1:5000/api/productos/12
+Content-Type: application/json
+
+{"precio": 3500, "stock": 50}
+
+### Error: stock negativo
+PUT http://127.0.0.1:5000/api/productos/2
+Content-Type: application/json
+
+{"precio": 110000, "stock": -5}
+
+### Error: borrar un producto con pedidos
+DELETE http://127.0.0.1:5000/api/productos/1
+
+### Borrar la cebolla repetida
+DELETE http://127.0.0.1:5000/api/productos/11
+
+### Borrar la cebolla repetida otra vez
+DELETE http://127.0.0.1:5000/api/productos/11
+
+###Borrar cebolla
+DELETE  http://127.0.0.1:5000/api/productos/13
+
+###Listar todos
+GET http://127.0.0.1:5000/api/productos
