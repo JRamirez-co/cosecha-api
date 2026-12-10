@@ -1,0 +1,29 @@
+table {
+    border-collapse: collapse;
+    width: 100%;
+
+}
+
+
+th, td   {
+    padding: 15px;
+    border: 1px solid gray;
+}
+
+th {
+        background-color: greenyellow;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1{
+    color: darkgreen;
+}
+
+
+
+
+
+
