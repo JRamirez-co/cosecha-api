@@ -22,6 +22,7 @@ async function cargarProductos() {
     <td>${producto.unidad}</td>
     <td>${producto.precio}</td>
     <td>${producto.stock}</td>    
+    <td><button onclick="eliminarProducto(${producto.id})">Eliminar</button></td>
     </tr>
     `
         }
@@ -62,6 +63,16 @@ async function crearProducto(event){
         
     }   
 }    
+
+async function eliminarProducto(id) {
+    if (!confirm("¿Estás seguro que deseas borrar este producto? No podrás reestablecerlo luego de borrarlo")) {
+    return
+}
+    await fetch(`${API}/${id}`,{     
+        method: "DELETE"
+    })
+    cargarProductos()
+}
 
 document.getElementById("form-producto").addEventListener("submit", crearProducto)
 cargarProductos()
