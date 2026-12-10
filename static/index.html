@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosecha</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="productos.js"defer></script>
+</head>
+<body>
+    <header>
+        <h1>Cosecha</h1>
+        <p>Productos del campo</p>
+    </header>
+
+    <main>
+        <div id="mensaje"></div>
+
+        <section>
+            <h2>Productos</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Catergoría</th>
+                        <th>Unidad</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-productos">
+
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Nuevo Producto</h2>
+
+            <form id="form-producto">
+                <label>Id Del Campesino: </label>
+                <input type="=number" id="campesino_id" required>
+
+                <label>Nombre del Producto: </label>
+                <input type="=texto" id="nombre" required>
+
+                <label>Categoria: </label>
+                <input type="=text" id="categoria" required>
+
+                <label>Unidad: </label>
+                <input type="=text" id="unidad" placeholder="kgs, bulto, cubeta..." required>
+
+                <label>Precio: </label>
+                <input type="=number" id="precio" required>
+                
+                <label>Stock: </label>
+                <input type="=number" id="stock" value="0"> 
+
+                <button type="submit">Guardar producto</button>
+             
+            </form>
+        </section>
+    </main>
+    
+</body>
+</html>
