@@ -22,8 +22,8 @@ async function cargarProductos() {
     <td>${producto.unidad}</td>
     <td>${producto.precio}</td>
     <td>${producto.stock}</td>   
-    <td><button onclick="editarProducto(${producto.id})">Editar</button>
-    <button onclick="eliminarProducto(${producto.id})">Eliminar</button></td>
+    <td> <button class="editar"  onclick="editarProducto(${producto.id})">Editar</button>
+         <button class="eliminar"  onclick="eliminarProducto(${producto.id})">Eliminar</button></td>
     
     </tr>
     `

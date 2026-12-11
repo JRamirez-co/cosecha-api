@@ -1,16 +1,35 @@
+header{
+    text-align: center;
+    background: linear-gradient(to right, darkgreen, lightgreen);
+    padding: 10px;
+    border-radius: 20px;
+}
+
+header p{
+    text-transform: uppercase;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 90px;
+    color: black;
+    font-weight: 900;
+    text-shadow: 2px 2px 5px white;
+    
+}
+
 table {
     border-collapse: collapse;
-    width: 100%;
+    width: 70%;
+    margin: 20px auto;
 
 }
 
 th, td   {
     padding: 15px;
     border: 1px solid gray;
+    text-align: center;
 }
 
 th {
-        background-color: greenyellow;
+    background-color: greenyellow;
 }
 
 body{
@@ -18,11 +37,38 @@ body{
 }
 
 h1{
-    color: darkgreen;
+    color: white;
+    font-size: 80px;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 5px black;
 }
 
+button{
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 
+}
 
+.eliminar{
+    background-color: crimson;
+    color: white;
+}
 
+.editar{
+    background-color: steelblue;
+    color: white;
+}
+
+.titulo-tabla {
+    color: white;
+    width: 70%;
+    margin: 20px auto ;
+    border-radius: 10px;
+    background: linear-gradient(to right, darkgreen, lightgreen);
+    padding: 15px 0;
+    text-align: center;
+}
 
 
