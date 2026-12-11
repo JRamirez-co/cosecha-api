@@ -21,8 +21,10 @@ async function cargarProductos() {
     <td>${producto.categoria}</td>
     <td>${producto.unidad}</td>
     <td>${producto.precio}</td>
-    <td>${producto.stock}</td>    
-    <td><button onclick="eliminarProducto(${producto.id})">Eliminar</button></td>
+    <td>${producto.stock}</td>   
+    <td><button onclick="editarProducto(${producto.id})">Editar</button>
+    <button onclick="eliminarProducto(${producto.id})">Eliminar</button></td>
+    
     </tr>
     `
         }
@@ -70,9 +72,31 @@ async function eliminarProducto(id) {
 }
     await fetch(`${API}/${id}`,{     
         method: "DELETE"
+
     })
     cargarProductos()
 }
+async function editarProducto(id) {
+    const precio = prompt("¿Cuál es su nuevo precio?")
+    const stock = prompt("¿Cuál es la nueva cantidad total del stock?")
+    console.log(precio, stock)
+    if (precio === null || stock === null){
+        return
+    }
+    const respuesta = await fetch(`${API}/${id}`,{     
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ precio: Number(precio), stock: Number(stock) })
+    })
+
+    const datos = await respuesta.json()
+    if (respuesta.ok) {
+       cargarProductos()
+}   else {
+    alert(datos.error)
+}
+}
+    
 
 document.getElementById("form-producto").addEventListener("submit", crearProducto)
 cargarProductos()
